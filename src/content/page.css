@@ -1,0 +1,105 @@
+bilingo-t {
+  all: unset;
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+bilingo-t[data-mode='block'] {
+  display: block;
+  margin-top: 0.3em;
+}
+
+:is(h1, h2, h3) > bilingo-t {
+  font-size: 0.78em;
+}
+
+bilingo-t[data-mode='inline'] {
+  display: inline;
+  margin-inline-start: 0.45em;
+}
+
+bilingo-t .bl-text {
+  font: inherit;
+  color: inherit;
+}
+
+html[data-bilingo-style='soft'] bilingo-t .bl-text {
+  opacity: 0.68;
+}
+
+html[data-bilingo-style='underline'] bilingo-t .bl-text {
+  text-decoration: underline dashed rgb(79 70 229 / 0.55);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.32em;
+}
+
+html[data-bilingo-style='highlight'] bilingo-t .bl-text {
+  background-color: rgb(79 70 229 / 0.09);
+  border-radius: 3px;
+  padding: 0.05em 0.2em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+bilingo-t .bl-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  vertical-align: middle;
+  height: 1em;
+}
+
+bilingo-t .bl-dots i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(79 70 229 / 0.7);
+  animation: bilingo-dot 1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+bilingo-t .bl-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+bilingo-t .bl-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes bilingo-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+bilingo-t .bl-retry {
+  font-size: 0.85em;
+  color: #4f46e5;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+bilingo-t .bl-retry:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  bilingo-t .bl-dots i {
+    animation: none;
+    opacity: 0.6;
+  }
+}

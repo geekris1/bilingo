@@ -1,0 +1,261 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--bl-font);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--bl-text);
+  background: var(--bl-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--bl-accent-weak);
+  color: var(--bl-text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bl-accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bl-border-strong);
+  border: 3px solid var(--bl-bg);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+kbd {
+  font: inherit;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 开关 ---------- */
+
+.ui-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ui-switch-row[data-disabled] {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.ui-switch-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ui-switch-label {
+  font-size: 13.5px;
+  color: var(--bl-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-switch-hint {
+  font-size: 12px;
+  color: var(--bl-text-3);
+}
+
+.ui-switch {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--bl-border-strong);
+  cursor: inherit;
+  transition: background-color 0.2s var(--bl-ease);
+}
+
+.ui-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: transform 0.22s var(--bl-ease);
+}
+
+.ui-switch:checked {
+  background: var(--bl-accent);
+}
+
+.ui-switch:checked::after {
+  transform: translateX(14px);
+}
+
+/* ---------- 下拉框 ---------- */
+
+.ui-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ui-select select {
+  appearance: none;
+  height: 32px;
+  padding: 0 32px 0 11px;
+  border: 1px solid var(--bl-border);
+  border-radius: var(--bl-radius-sm);
+  background: var(--bl-bg);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.ui-select select:hover {
+  border-color: var(--bl-border-strong);
+}
+
+.ui-select svg {
+  position: absolute;
+  right: 9px;
+  color: var(--bl-text-3);
+  pointer-events: none;
+}
+
+/* ---------- 译文样式 ---------- */
+
+.ui-style-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.ui-style-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px 7px;
+  border: 1px solid var(--bl-border);
+  border-radius: var(--bl-radius);
+  background: var(--bl-bg);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.ui-style-option:hover {
+  border-color: var(--bl-border-strong);
+}
+
+.ui-style-option[data-checked] {
+  border-color: var(--bl-accent);
+  background: var(--bl-accent-weak);
+}
+
+.ui-style-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ui-style-option:has(input:focus-visible) {
+  outline: 2px solid var(--bl-accent);
+  outline-offset: 2px;
+}
+
+.ui-style-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.35;
+}
+
+.ui-style-src {
+  font-size: 11px;
+  color: var(--bl-text-3);
+}
+
+.ui-style-dst {
+  font-size: 13px;
+  color: var(--bl-text);
+}
+
+.ui-style-soft {
+  opacity: 0.62;
+}
+
+.ui-style-underline {
+  text-decoration: underline dashed color-mix(in srgb, var(--bl-accent) 60%, transparent);
+  text-underline-offset: 0.3em;
+}
+
+.ui-style-highlight {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--bl-accent) 14%, transparent);
+}
+
+.ui-style-name {
+  font-size: 12px;
+  color: var(--bl-text-2);
+}
+
+.ui-style-option[data-checked] .ui-style-name {
+  color: var(--bl-accent);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
